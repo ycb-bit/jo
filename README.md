@@ -85,3 +85,11 @@ require one console click to initialize Identity Toolkit).
 
 To run fully local instead: set `NEXT_PUBLIC_USE_EMULATORS=1` in `.env.local`,
 `npm run emulators`, `npm run seed -- --emulator`.
+
+### Separate admin link (optional)
+
+The back office can run on its own Vercel URL (a second project from the same
+repo). See `vercel-env.md` -> "Two Vercel projects". One-click deploy the repo
+to a new project:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ycb-bit/jo&project-name=jo-studio-admin&repository-name=jo-studio-admin)

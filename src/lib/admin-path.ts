@@ -45,9 +45,11 @@ export function storefrontHref(): string {
     ADMIN_HOST &&
     window.location.hostname.toLowerCase() === ADMIN_HOST
   ) {
-    const mainHost = ADMIN_HOST.startsWith("admin.")
-      ? ADMIN_HOST.slice("admin.".length)
-      : ADMIN_HOST;
+    // Subdomain setup (admin.yourdomain.com -> yourdomain.com). For a separate
+    // host that is not a subdomain (e.g. a second Vercel project URL), the
+    // storefront address must come from NEXT_PUBLIC_SITE_URL; fall back to "/".
+    if (!ADMIN_HOST.startsWith("admin.")) return "/";
+    const mainHost = ADMIN_HOST.slice("admin.".length);
     const port = window.location.port ? `:${window.location.port}` : "";
     return `${window.location.protocol}//${mainHost}${port}`;
   }

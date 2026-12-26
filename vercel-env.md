@@ -28,3 +28,25 @@ Authorized domains.
 
 Back office: open `https://admin.yourdomain.com`. The storefront has no `/admin`
 anymore — old `/admin` links redirect to the subdomain.
+
+## Two Vercel projects (admin on its own link)
+
+If you want the admin on a separate Vercel URL instead of a subdomain, create a
+second Vercel project from the same GitHub repo (`ycb-bit/jo`). Both projects
+run the same code; `src/middleware.ts` splits them by host.
+
+1. Vercel dashboard -> Add New -> Project -> import `ycb-bit/jo`. Name it
+   `jo-studio-admin` (its URL will be `https://jo-studio-admin.vercel.app`).
+2. In **both** projects set `NEXT_PUBLIC_ADMIN_HOST=jo-studio-admin.vercel.app`
+   (use your real admin URL). The store project redirects `/admin` to it; the
+   admin project serves the back office at its root.
+3. In the **admin** project also set `NEXT_PUBLIC_SITE_URL` to the store URL
+   (e.g. `https://jo-studio.vercel.app`) so its "Storefront" link is correct.
+4. Push env vars to each project: in a clone linked to that project
+   (`.vercel/project.json`), run `node scripts/vercel-env.js`. It reads
+   `.env.local` + `jo-service-account.json`.
+5. Add both URLs to Firebase Console -> Authentication -> Authorized domains.
+
+Note: `NEXT_PUBLIC_ADMIN_HOST` is inlined at build time, so redeploy after
+changing it. On the admin project, `NEXT_PUBLIC_SITE_URL` is required (the
+storefront host is not a subdomain of the admin host).
