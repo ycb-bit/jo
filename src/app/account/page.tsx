@@ -131,11 +131,6 @@ export default function AccountPage() {
           <p className="mt-1 text-[13px] opacity-60">{profile.email}</p>
         </div>
         <div className="flex gap-3 text-[11px] uppercase tracking-[0.18em]">
-          {profile.role === "admin" && (
-            <Link href="/admin" className="border border-ember px-4 py-2.5 text-ember transition-colors hover:bg-ember hover:text-bone">
-              {t("account.adminStudio")}
-            </Link>
-          )}
           <button onClick={() => signOut(auth)} className="border border-line px-4 py-2.5 transition-colors hover:border-ink">
             {t("account.signOut")}
           </button>

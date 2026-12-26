@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Reveal } from "./reveal";
 import { useT } from "@/lib/i18n";
+import { isAdminArea } from "@/lib/admin-path";
 
 export function Footer() {
   const pathname = usePathname();
   const { t } = useT();
-  if (pathname.startsWith("/admin")) return null;
+  if (isAdminArea(pathname)) return null;
 
   return (
     <footer className="border-t border-line bg-ink text-bone">

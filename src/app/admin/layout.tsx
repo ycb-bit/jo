@@ -5,25 +5,34 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { BackButton } from "@/components/back-button";
+import { storefrontHref, useAdminBase } from "@/lib/admin-path";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/admin", label: "Overview", exact: true },
-  { href: "/admin/orders", label: "Orders & verification", exact: false },
-  { href: "/admin/products", label: "Products", exact: false },
-  { href: "/admin/lookbook", label: "Lookbook", exact: false },
-  { href: "/admin/settings", label: "Store settings", exact: false },
+  { path: "", label: "Overview", exact: true },
+  { path: "/orders", label: "Orders & verification", exact: false },
+  { path: "/products", label: "Products", exact: false },
+  { path: "/lookbook", label: "Lookbook", exact: false },
+  { path: "/settings", label: "Store settings", exact: false },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { fbUser, profile, loading, isAdmin } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const base = useAdminBase();
+
+  // The sign-in page lives inside this layout too, but must render without a
+  // session. On the admin subdomain the browser path is /login; in dev it is
+  // /admin/login.
+  const isLogin =
+    pathname === `${base}/login` || pathname === "/admin/login" || pathname === "/login";
 
   useEffect(() => {
-    if (!loading && !fbUser) router.replace("/login?next=/admin");
-    if (!loading && fbUser && !isAdmin) router.replace("/account");
-  }, [loading, fbUser, isAdmin, router]);
+    if (isLogin) return;
+    if (!loading && !fbUser) router.replace(`${base}/login`);
+    if (!loading && fbUser && !isAdmin) router.replace(`${base}/login`);
+  }, [loading, fbUser, isAdmin, isLogin, base, router]);
 
   // The storefront's animated film grain reads as flickering static on a dark
   // surface — the studio runs flat black instead.
@@ -32,27 +41,36 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return () => document.body.classList.remove("admin-mode");
   }, []);
 
+  if (isLogin) {
+    return <div className="min-h-screen bg-black text-bone">{children}</div>;
+  }
+
   if (loading || !profile) {
     return <div className="min-h-screen bg-black p-10"><div className="skeleton h-40 max-w-md" /></div>;
   }
   if (!isAdmin) return null;
+
+  const store = storefrontHref();
 
   return (
     <div className="min-h-screen bg-black text-bone">
       <div className="mx-auto flex max-w-[1500px] flex-col md:flex-row">
         <aside className="shrink-0 border-b border-bone/10 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
           <div className="flex items-center justify-between p-6 md:block">
-            <Link href="/" className="font-display text-2xl font-black uppercase">
+            <Link href={store} className="font-display text-2xl font-black uppercase">
               JO<span className="text-ember">.</span> <span className="text-[11px] tracking-[0.2em] opacity-50">Studio</span>
             </Link>
           </div>
           <nav className="flex gap-1 overflow-x-auto px-4 pb-4 md:flex-col md:px-4">
             {NAV.map((n) => {
-              const active = n.exact ? pathname === n.href : pathname.startsWith(n.href);
+              const href = n.path === "" ? base || "/" : `${base}${n.path}`;
+              const active = n.exact
+                ? pathname === href || pathname === `${base}/`
+                : pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <Link
-                  key={n.href}
-                  href={n.href}
+                  key={n.path}
+                  href={href}
                   className={cn(
                     "whitespace-nowrap px-4 py-2.5 text-[12px] uppercase tracking-[0.16em] transition-colors",
                     active ? "bg-bone text-ink" : "opacity-60 hover:bg-bone/10 hover:opacity-100"
@@ -62,13 +80,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 </Link>
               );
             })}
-            <Link href="/" className="mt-4 px-4 py-2.5 text-[12px] uppercase tracking-[0.16em] opacity-40 hover:opacity-80">
+            <Link href={store} className="mt-4 px-4 py-2.5 text-[12px] uppercase tracking-[0.16em] opacity-40 hover:opacity-80">
               ← Storefront
             </Link>
           </nav>
         </aside>
         <main className="min-w-0 flex-1 p-5 md:p-10">
-          <BackButton className="opacity-45 hover:opacity-100" />
+          <BackButton fallbackHref={base || "/"} className="opacity-45 hover:opacity-100" />
           {children}
         </main>
       </div>

@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { doc, onSnapshot } from "firebase/firestore";
 import { formatMoney, FREE_SHIPPING_THRESHOLD } from "@/lib/utils";
+import { isAdminArea } from "@/lib/admin-path";
 
 const FALLBACK = `Free worldwide shipping over ${formatMoney(FREE_SHIPPING_THRESHOLD)} — Hand-finished in small batches`;
 
 export function AnnouncementBar() {
+  const pathname = usePathname();
   const [text, setText] = useState(FALLBACK);
 
   useEffect(() => {
@@ -21,6 +24,8 @@ export function AnnouncementBar() {
     );
     return () => unsub();
   }, []);
+
+  if (isAdminArea(pathname)) return null;
 
   const phrase = `${text}   ·   `;
   return (

@@ -9,6 +9,7 @@ import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
+import { isAdminArea } from "@/lib/admin-path";
 
 /** Categories live in the shop filter and the footer — not in the main menu. */
 const LINKS = [
@@ -24,7 +25,7 @@ export function Nav() {
   const pathname = usePathname();
   const cartCount = useCart((s) => s.lines.reduce((a, l) => a + l.qty, 0));
   const wishCount = useWishlist((s) => s.productIds.length);
-  const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminRoute = isAdminArea(pathname);
   const { t, lang, setLang } = useT();
 
   useEffect(() => onAuthStateChanged(auth, setUser), []);

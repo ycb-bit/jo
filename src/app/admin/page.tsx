@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { auth } from "@/lib/firebase";
 import { formatMoney, timeAgo, cn } from "@/lib/utils";
 import { ORDER_STATUS_LABEL } from "@/lib/types";
+import { useAdminBase } from "@/lib/admin-path";
 
 /**
  * Studio overview — every number comes from /api/admin/analytics, which
@@ -63,6 +64,7 @@ const FUNNEL_STEPS: { key: string; label: string; color: string }[] = [
 ];
 
 export default function AdminOverview() {
+  const base = useAdminBase();
   const [range, setRange] = useState<Range>("30d");
   const [data, setData] = useState<Analytics | null>(null);
   const [loading, setLoading] = useState(true);
@@ -283,14 +285,14 @@ export default function AdminOverview() {
             <section>
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl uppercase">Latest orders</h2>
-                <Link href="/admin/orders" className="text-[11px] uppercase tracking-[0.16em] text-ember hover:underline">
+                <Link href={`${base}/orders`} className="text-[11px] uppercase tracking-[0.16em] text-ember hover:underline">
                   Open desk →
                 </Link>
               </div>
               <ul className="mt-4 divide-y divide-bone/10 border-y border-bone/10">
                 {data!.recentOrders.map((o) => (
                   <li key={o.id}>
-                    <Link href="/admin/orders" className="flex items-center justify-between gap-4 py-3.5 text-[13px] transition-colors hover:bg-bone/5">
+                    <Link href={`${base}/orders`} className="flex items-center justify-between gap-4 py-3.5 text-[13px] transition-colors hover:bg-bone/5">
                       <div className="min-w-0">
                         <p className="truncate font-medium">
                           {o.ref || o.id.slice(0, 10)}{" "}
@@ -326,7 +328,7 @@ export default function AdminOverview() {
               <div>
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-xl uppercase">Needs attention</h2>
-                  <Link href="/admin/orders" className="text-[11px] uppercase tracking-[0.16em] text-ember hover:underline">
+                  <Link href={`${base}/orders`} className="text-[11px] uppercase tracking-[0.16em] text-ember hover:underline">
                     Verify →
                   </Link>
                 </div>
@@ -359,7 +361,7 @@ export default function AdminOverview() {
                       <span className="ml-2 text-ember">{data!.lowStock.length}</span>
                     )}
                   </h2>
-                  <Link href="/admin/products" className="text-[11px] uppercase tracking-[0.16em] text-ember hover:underline">
+                  <Link href={`${base}/products`} className="text-[11px] uppercase tracking-[0.16em] text-ember hover:underline">
                     Manage →
                   </Link>
                 </div>

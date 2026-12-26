@@ -61,6 +61,8 @@ const vars = {
   // Must carry literal \n — src/lib/firebase-admin.ts un-escapes it at boot.
   FIREBASE_PRIVATE_KEY: sa.private_key.replace(/\n/g, "\\n"),
   NEXT_PUBLIC_ADMIN_EMAIL: env.NEXT_PUBLIC_ADMIN_EMAIL || "cherinetyeamlak2@gmail.com",
+  ...(env.NEXT_PUBLIC_ADMIN_HOST ? { NEXT_PUBLIC_ADMIN_HOST: env.NEXT_PUBLIC_ADMIN_HOST } : {}),
+  ...(env.NEXT_PUBLIC_SITE_URL ? { NEXT_PUBLIC_SITE_URL: env.NEXT_PUBLIC_SITE_URL } : {}),
 };
 
 let failed = 0;

@@ -321,7 +321,6 @@ export const DICT: Record<string, { en: string; am: string }> = {
 
   // ---------- account ----------
   "account.signedInAs": { en: "Signed in as", am: "የገቡበት ስም" },
-  "account.adminStudio": { en: "Admin studio", am: "የአስተዳደር ስቱዲዮ" },
   "account.signOut": { en: "Sign out", am: "ውጣ" },
   "account.ordersTab": { en: "Orders ({n})", am: "ትዕዛዞች ({n})" },
   "account.addressesTab": { en: "Address book", am: "የአድራሻ ደብተር" },

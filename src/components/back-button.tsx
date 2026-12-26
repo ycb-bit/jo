@@ -11,13 +11,19 @@ import { cn } from "@/lib/utils";
  * storefront. A page opened in a new tab has no history to go back to, so that
  * case falls back to the shop rather than dropping them out of the site.
  */
-export function BackButton({ className }: { className?: string }) {
+export function BackButton({
+  className,
+  fallbackHref = "/shop",
+}: {
+  className?: string;
+  fallbackHref?: string;
+}) {
   const router = useRouter();
   const { t } = useT();
 
   const goBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) router.back();
-    else router.push("/shop");
+    else router.push(fallbackHref);
   };
 
   return (
