@@ -121,10 +121,10 @@ async function deployRelease(service: string, sourceFile: string) {
 
 (async () => {
   console.log(`project: ${PROJECT}`);
-  for (const [service, file] of [
-    ["cloud.firestore", "firestore.rules"],
-    ["firebase.storage", "storage.rules"],
-  ] as const) {
+  const targets = process.argv.includes("--no-storage")
+    ? ([["cloud.firestore", "firestore.rules"]] as const)
+    : ([["cloud.firestore", "firestore.rules"], ["firebase.storage", "storage.rules"]] as const);
+  for (const [service, file] of targets) {
     console.log(`\n→ ${service} (${file})`);
     try {
       await deployRelease(service, file);
