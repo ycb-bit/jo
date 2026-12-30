@@ -1,6 +1,6 @@
 /**
  * Seeds the store with the catalog + settings.
- * Default: real project (jo-studio-2026) via jo-service-account.json.
+ * Default: the real project from FIREBASE_PROJECT_ID via jo-service-account.json.
  * Flag --emulator: seed the local emulators instead.
  */
 import * as admin from "firebase-admin";
@@ -16,7 +16,8 @@ const app = EMULATOR
   ? admin.initializeApp({ projectId: "demo-jo-studio" })
   : admin.initializeApp({
       credential: admin.credential.cert(require("../jo-service-account.json")),
-      storageBucket: "jo-studio-2026.firebasestorage.app",
+      projectId: process.env.FIREBASE_PROJECT_ID || "aurem-4012d",
+      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "aurem-4012d.firebasestorage.app",
     });
 const db = admin.firestore();
 
@@ -142,7 +143,7 @@ const USD_TO_ETB = 162;
 const toEtb = (usd: number) => Math.round((usd * USD_TO_ETB) / 50) * 50;
 
 async function main() {
-  console.log(`Seeding ${EMULATOR ? "EMULATORS" : "REAL project jo-studio-2026"}…`);
+  console.log(`Seeding ${EMULATOR ? "EMULATORS" : "REAL project"}…`);
   const batch = db.batch();
   const now = Date.now();
 
