@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { auth, db, storage } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useToast } from "@/lib/store";
-import { arrayUnion, collection, doc, onSnapshot, setDoc } from "firebase/firestore";
+import { collection, doc, onSnapshot } from "firebase/firestore";
 import { compressImageToDataUri } from "@/lib/image-compress";
 import { formatMoney, totalStock, cn, slugify } from "@/lib/utils";
 import { CURRENCY } from "@/lib/theme";
@@ -148,21 +148,19 @@ export default function AdminProducts() {
   };
 
   const togglePublish = async (p: Product) => {
-    const token = await auth.currentUser?.getIdToken();
     await fetch("/api/admin/products", {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "togglePublish", id: p.id, published: !p.published }),
     });
   };
 
   const remove = async (p: Product) => {
-    const token = await auth.currentUser?.getIdToken();
     setBusy(true);
     try {
       const res = await fetch("/api/admin/products", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "delete", id: p.id }),
       });
       const d = await res.json().catch(() => ({}));
@@ -222,7 +220,6 @@ export default function AdminProducts() {
         const n = parseFloat(v);
         if (!Number.isNaN(n) && n > 0) priceOverrides[k] = n;
       }
-      const token = await auth.currentUser?.getIdToken();
       const form = new FormData();
       form.append("imagesSet", "1"); // explicit: this save defines the full image set
       existing.forEach((u) => form.append("images", u));
@@ -245,7 +242,6 @@ export default function AdminProducts() {
       }));
       const res = await fetch("/api/admin/products", {
         method: "POST",
-        headers: { authorization: `Bearer ${token}` },
         body: form,
       });
       const d = await res.json();
@@ -254,11 +250,11 @@ export default function AdminProducts() {
       // it is still there (and shiftable) on the next product.
       const savedCategory = draft.category.trim();
       if (savedCategory && !categories.some((c) => c.toLowerCase() === savedCategory.toLowerCase())) {
-        await setDoc(
-          doc(db, "settings", "store"),
-          { categories: arrayUnion(savedCategory) },
-          { merge: true }
-        ).catch(() => {});
+        await fetch("/api/admin/settings", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ settings: { categories: [...categories, savedCategory] } }),
+        }).catch(() => {});
       }
       const live = draft.published;
       toast(

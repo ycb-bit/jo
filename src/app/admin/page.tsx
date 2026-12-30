@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { auth } from "@/lib/firebase";
 import { formatMoney, timeAgo, cn } from "@/lib/utils";
 import { ORDER_STATUS_LABEL } from "@/lib/types";
 import { useAdminBase } from "@/lib/admin-path";
@@ -74,10 +73,7 @@ export default function AdminOverview() {
     setLoading(true);
     setError("");
     try {
-      const token = await auth.currentUser?.getIdToken();
-      const res = await fetch(`/api/admin/analytics?range=${r}`, {
-        headers: { authorization: `Bearer ${token}` },
-      });
+      const res = await fetch(`/api/admin/analytics?range=${r}`);
       const d = await res.json();
       if (!res.ok) throw new Error(d.error || "Could not load analytics");
       setData(d);

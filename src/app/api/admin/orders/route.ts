@@ -5,6 +5,15 @@ import { getFirestore, FieldValue } from "firebase-admin/firestore";
 
 export const runtime = "nodejs";
 
+/** Admin order list for the verification desk (server-side; the client has no admin Firebase session). */
+export async function GET(req: NextRequest) {
+  const user = await getAuthedUser(req);
+  if (!user?.admin) return errorJson("Forbidden", 403);
+  const db = getFirestore(await getAdminApp());
+  const snap = await db.collection("orders").orderBy("createdAt", "desc").limit(200).get();
+  return json({ orders: snap.docs.map((d) => ({ id: d.id, ...d.data() })) });
+}
+
 /** Admin order actions: verify receipt, reject, ship, deliver. */
 export async function POST(req: NextRequest) {
   const user = await getAuthedUser(req);

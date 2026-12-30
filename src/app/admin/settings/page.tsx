@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { auth, db } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useToast } from "@/lib/store";
 import { doc, onSnapshot } from "firebase/firestore";
 import type { PaymentMethod, StoreSettings } from "@/lib/types";
@@ -51,10 +51,9 @@ export default function AdminSettings() {
     if (!settings) return;
     setBusy(true);
     try {
-      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/admin/settings", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ settings }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Save failed");
@@ -101,10 +100,9 @@ export default function AdminSettings() {
   const saveCategories = async (categories: string[], message: string) => {
     setBusy(true);
     try {
-      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/admin/settings", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ settings: { categories } }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Save failed");

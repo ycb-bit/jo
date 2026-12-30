@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { useAuth } from "@/lib/auth-context";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { BackButton } from "@/components/back-button";
 import { storefrontHref, useAdminBase } from "@/lib/admin-path";
 import { cn } from "@/lib/utils";
@@ -17,10 +16,9 @@ const NAV = [
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { fbUser, profile, loading, isAdmin } = useAuth();
-  const router = useRouter();
   const pathname = usePathname();
   const base = useAdminBase();
+  const [authed, setAuthed] = useState<boolean | null>(null);
 
   // The sign-in page lives inside this layout too, but must render without a
   // session. On the admin subdomain the browser path is /login; in dev it is
@@ -29,10 +27,24 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     pathname === `${base}/login` || pathname === "/admin/login" || pathname === "/login";
 
   useEffect(() => {
-    if (isLogin) return;
-    if (!loading && !fbUser) router.replace(`${base}/login`);
-    if (!loading && fbUser && !isAdmin) router.replace(`${base}/login`);
-  }, [loading, fbUser, isAdmin, isLogin, base, router]);
+    let active = true;
+    fetch("/api/admin/auth", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (active) setAuthed(!!d.authenticated);
+      })
+      .catch(() => {
+        if (active) setAuthed(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isLogin || authed !== false) return;
+    window.location.assign(`${base}/login`);
+  }, [isLogin, authed, base]);
 
   // The storefront's animated film grain reads as flickering static on a dark
   // surface — the studio runs flat black instead.
@@ -41,14 +53,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return () => document.body.classList.remove("admin-mode");
   }, []);
 
+  const signOut = async () => {
+    await fetch("/api/admin/auth", { method: "DELETE" }).catch(() => {});
+    window.location.assign(`${base}/login`);
+  };
+
   if (isLogin) {
     return <div className="min-h-screen bg-black text-bone">{children}</div>;
   }
 
-  if (loading || !profile) {
+  if (!authed) {
     return <div className="min-h-screen bg-black p-10"><div className="skeleton h-40 max-w-md" /></div>;
   }
-  if (!isAdmin) return null;
 
   const store = storefrontHref();
 
@@ -83,6 +99,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Link href={store} className="mt-4 px-4 py-2.5 text-[12px] uppercase tracking-[0.16em] opacity-40 hover:opacity-80">
               ← Storefront
             </Link>
+            <button
+              onClick={signOut}
+              className="px-4 py-2.5 text-left text-[12px] uppercase tracking-[0.16em] opacity-40 hover:opacity-80"
+            >
+              Sign out
+            </button>
           </nav>
         </aside>
         <main className="min-w-0 flex-1 p-5 md:p-10">

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { auth, db } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useToast } from "@/lib/store";
-import { collection, onSnapshot, query, orderBy, deleteDoc, doc } from "firebase/firestore";
+import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
 import { compressImageToDataUri } from "@/lib/image-compress";
 import { LookImage } from "@/components/look-image";
 import { UploadBox } from "@/components/upload-box";
@@ -47,10 +47,9 @@ export default function AdminLookbook() {
     }
     setBusy(true);
     try {
-      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/admin/lookbook", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "create", imagePath: uri, title: title.trim() || undefined }),
       });
       const d = await res.json();
@@ -69,7 +68,13 @@ export default function AdminLookbook() {
   const remove = async (l: Look) => {
     setBusy(true);
     try {
-      await deleteDoc(doc(db, "lookbook", l.id));
+      const res = await fetch("/api/admin/lookbook", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "delete", id: l.id }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.error || "Delete failed");
       toast("Frame removed");
       setPendingDelete(null);
     } catch (e) {

@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { auth, db, storage } from "@/lib/firebase";
+import { useCallback, useEffect, useState } from "react";
+import { storage } from "@/lib/firebase";
 import { useToast } from "@/lib/store";
-import { collection, onSnapshot, query, orderBy, limit } from "firebase/firestore";
 import { getDownloadURL, ref as sRef } from "firebase/storage";
 import { formatMoney, timeAgo, cn } from "@/lib/utils";
 import { ORDER_STATUS_LABEL, type Order, type OrderStatus } from "@/lib/types";
@@ -31,13 +30,21 @@ export default function AdminOrders() {
   /** Rejecting a receipt is irreversible for the customer — ask first. */
   const [confirmReject, setConfirmReject] = useState(false);
 
-  useEffect(() => {
-    return onSnapshot(
-      query(collection(db, "orders"), orderBy("createdAt", "desc"), limit(200)),
-      (s) => setOrders(s.docs.map((d) => ({ id: d.id, ...d.data() })) as Order[]),
-      () => {}
-    );
+  const loadOrders = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/orders", { cache: "no-store" });
+      const d = await res.json().catch(() => ({}));
+      if (res.ok && Array.isArray(d.orders)) setOrders(d.orders as Order[]);
+    } catch {
+      // keep the last list if the link drops
+    }
   }, []);
+
+  useEffect(() => {
+    void loadOrders();
+    const t = setInterval(loadOrders, 20000);
+    return () => clearInterval(t);
+  }, [loadOrders]);
 
   // The receipt opens over the queue, the same way the product editor opens
   // over the product list: Escape closes it and the page behind stops scrolling.
@@ -99,10 +106,9 @@ export default function AdminOrders() {
     if (!selected) return;
     setBusy(true);
     try {
-      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/admin/orders", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ orderId: selected.id, action, note }),
       });
       const d = await res.json();
@@ -113,6 +119,7 @@ export default function AdminOrders() {
         action === "ship" ? "Marked shipped" : "Updated"
       );
       setSelected(null);
+      void loadOrders();
     } catch (err) {
       toast(err instanceof Error ? err.message : "Action failed", "err");
     } finally {

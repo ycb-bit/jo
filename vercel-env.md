@@ -15,6 +15,9 @@ Copy values from `.env.local` (never commit that file).
 | `FIREBASE_CLIENT_EMAIL` | the `client_email` from `jo-service-account.json` | no |
 | `FIREBASE_PRIVATE_KEY` | the `private_key` from `jo-service-account.json` (paste **with** the `-----BEGIN PRIVATE KEY-----\n...` newlines) | **YES** |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | `cherinetyeamlak2@gmail.com` | no |
+| `ADMIN_USERNAME` | back-office sign-in username (default `admin`) | no |
+| `ADMIN_PASSWORD` | back-office sign-in password (default `jostudio` — change it in prod) | **YES** |
+| `ADMIN_SESSION_SECRET` | optional random string that signs the admin session cookie | **YES** |
 | `NEXT_PUBLIC_ADMIN_HOST` | e.g. `admin.yourdomain.com` (optional — leave empty to keep the admin at `/admin`) | no |
 | `NEXT_PUBLIC_SITE_URL` | live storefront URL, e.g. `https://yourdomain.com` (used for the admin's Storefront link) | no |
 
