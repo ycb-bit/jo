@@ -44,7 +44,8 @@ export function Footer() {
               <li><Link href="/account" className="u-link">{t("footer.yourAccount")}</Link></li>
               <li><Link href="/about#care" className="u-link">{t("footer.care")}</Link></li>
               <li><Link href="/about#shipping" className="u-link">{t("footer.shipping")}</Link></li>
-              <li><Link href="/about#founder" className="u-link">Amin Esmael · 0911267101</Link></li>
+              <li><Link href="/about#founder" className="u-link">Yohannes Wondimu</Link></li>
+              <li><a href="tel:0911267101" className="u-link">Amin Esmael · 0911267101</a></li>
             </ul>
           </div>
           <div>

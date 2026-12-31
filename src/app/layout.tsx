@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Toaster } from "@/components/toaster";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
+import { SiteIntro } from "@/components/site-intro";
 import { AuthProvider } from "@/lib/auth-context";
 import { LanguageProvider } from "@/lib/i18n";
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <AuthProvider>
             <AnalyticsTracker />
+            <SiteIntro />
             <SmoothScroll>
               <AnnouncementBar />
               <Nav />

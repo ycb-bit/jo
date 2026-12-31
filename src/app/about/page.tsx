@@ -48,12 +48,18 @@ export default function AboutPage() {
               &ldquo;{t("about.founderBody")}&rdquo;
             </p>
             <div className="text-[14px] leading-relaxed">
-              <p className="font-display text-xl uppercase">Amin Esmael</p>
+              <p className="font-display text-xl uppercase">Yohannes Wondimu</p>
               <p className="opacity-70">{t("about.founderRole")}</p>
-              <a href="tel:0911267101" className="u-link mt-2 inline-block font-display text-xl">
-                0911267101
-              </a>
             </div>
+          </div>
+          <div className="mt-8 grid gap-8 border-t border-line pt-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div className="text-[14px] leading-relaxed">
+              <p className="font-display text-xl uppercase">Amin Esmael</p>
+              <p className="opacity-70">{t("about.devRole")}</p>
+            </div>
+            <a href="tel:0911267101" className="u-link inline-block font-display text-xl">
+              0911267101
+            </a>
           </div>
         </Reveal>
       </section>

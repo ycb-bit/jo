@@ -93,7 +93,7 @@ body.admin-mode::after {
   to { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 22s linear infinite;
+  animation: marquee 48s linear infinite;
 }
 
 /* Reveal on scroll */
@@ -159,6 +159,26 @@ body.admin-mode::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .logo-spin { animation: none; }
+}
+
+/* First-visit splash: logo shows first, then fades to the page */
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--color-bone, #f4f1ea);
+  color: var(--color-ink, #0d0d0d);
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+.site-intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Skeleton */

@@ -510,7 +510,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
     am: "AUREMን በአንድ ማሽንና በአንድ ደንብ ጀመርኩ፦ ራሴ የምቀጥረውን ልብስ ስራ። እያንዳንዱ ዕቃ በእጄ ያልፋል፣ እና ማንኛውም ደንበኛ በቀጥታ ሊደውልልኝ ይችላል። በትዕዛዝዎ ላይ ችግር ካለ፣ እኔን ይጠይቁ።",
   },
   "about.founderRole": { en: "Founder, AUREM", am: "መስራች፣ AUREM" },
-  "about.founderCall": { en: "Call the founder", am: "ወደ መስራቹ ይደውሉ" },
+  "about.devRole": { en: "Developer, AUREM", am: "አልሚ፣ AUREM" },
+  "about.founderCall": { en: "Call the developer", am: "ወደ አልሚው ይደውሉ" },
   "about.care": { en: "Garment care", am: "የልብስ እንክብካቤ" },
   "about.care1": {
     en: "Wash cold, inside out, gentle cycle. Your garment's dye will thank you.",
