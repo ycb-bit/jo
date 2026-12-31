@@ -40,6 +40,24 @@ export default function AboutPage() {
         </Reveal>
       </div>
 
+      <section id="founder" className="mt-24 scroll-mt-24 border-t border-ink pt-8">
+        <Reveal>
+          <h2 className="font-display text-3xl uppercase">{t("about.founderTitle")}</h2>
+          <div className="mt-6 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <p className="max-w-2xl text-[15px] leading-relaxed opacity-80">
+              &ldquo;{t("about.founderBody")}&rdquo;
+            </p>
+            <div className="text-[14px] leading-relaxed">
+              <p className="font-display text-xl uppercase">Amin Esmael</p>
+              <p className="opacity-70">{t("about.founderRole")}</p>
+              <a href="tel:0911267101" className="u-link mt-2 inline-block font-display text-xl">
+                0911267101
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       <div className="mt-24 grid gap-10 md:grid-cols-2">
         <section id="care" className="scroll-mt-24 border-t border-ink pt-8">
           <h2 className="font-display text-3xl uppercase">{t("about.care")}</h2>

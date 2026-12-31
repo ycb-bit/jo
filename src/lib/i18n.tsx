@@ -504,6 +504,13 @@ export const DICT: Record<string, { en: string; am: string }> = {
     am: "4,000 የሚረሱ ልብሶችን ከመስራት ይልቅ 40 ጥሩ ልብሶችን መስራት እመርጣለሁ።",
   },
   "about.studio": { en: "The studio", am: "ስቱዲዮው" },
+  "about.founderTitle": { en: "A word from the founder", am: "ከመስራቹ የጥቂት ቃላት" },
+  "about.founderBody": {
+    en: "I started AUREM with one machine and one rule: make clothes I would keep myself. Every piece goes through my hands, and every customer can call me directly. If something is wrong with your order, ask for me.",
+    am: "AUREMን በአንድ ማሽንና በአንድ ደንብ ጀመርኩ፦ ራሴ የምቀጥረውን ልብስ ስራ። እያንዳንዱ ዕቃ በእጄ ያልፋል፣ እና ማንኛውም ደንበኛ በቀጥታ ሊደውልልኝ ይችላል። በትዕዛዝዎ ላይ ችግር ካለ፣ እኔን ይጠይቁ።",
+  },
+  "about.founderRole": { en: "Founder, AUREM", am: "መስራች፣ AUREM" },
+  "about.founderCall": { en: "Call the founder", am: "ወደ መስራቹ ይደውሉ" },
   "about.care": { en: "Garment care", am: "የልብስ እንክብካቤ" },
   "about.care1": {
     en: "Wash cold, inside out, gentle cycle. Your garment's dye will thank you.",
