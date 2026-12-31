@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore, FieldValue } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -37,7 +36,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const db = getFirestore(await getAdminApp());
+    const db = getFirestore();
 
     const now = Date.now();
     const doc = {
@@ -59,7 +58,7 @@ export async function POST(req: NextRequest) {
   // JSON => update fields only (publish toggle, stock edits, delete)
   const body = await req.json().catch(() => null);
   if (!body) return errorJson("Invalid body");
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
 
   if (body.action === "delete" && body.id) {
     await db.collection("products").doc(body.id).delete();

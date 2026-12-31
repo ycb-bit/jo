@@ -1,5 +1,5 @@
 /**
- * JO — Design tokens
+ * AUREM — Design tokens
  * Bone / ink editorial palette with a single ember accent.
  */
 export const COLORS = {

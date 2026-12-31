@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore, FieldValue } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -9,7 +8,7 @@ export const runtime = "nodejs";
 export async function GET(req: NextRequest) {
   const user = await getAuthedUser(req);
   if (!user?.admin) return errorJson("Forbidden", 403);
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
   const snap = await db.collection("orders").orderBy("createdAt", "desc").limit(200).get();
   return json({ orders: snap.docs.map((d) => ({ id: d.id, ...d.data() })) });
 }
@@ -23,7 +22,7 @@ export async function POST(req: NextRequest) {
   const { orderId, action, note } = body || {};
   if (!orderId || !action) return errorJson("Missing orderId or action");
 
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
   const ref = db.collection("orders").doc(orderId);
   const snap = await ref.get();
   if (!snap.exists) return errorJson("Order not found", 404);

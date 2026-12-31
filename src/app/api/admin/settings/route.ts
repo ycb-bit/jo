@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -19,7 +18,7 @@ type AllowedKey = (typeof ALLOWED)[number];
 export async function GET(req: NextRequest) {
   const user = await getAuthedUser(req);
   if (!user?.admin) return errorJson("Forbidden", 403);
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
   const snap = await db.collection("settings").doc("store").get();
   return json({ settings: { ...DEFAULTS, ...(snap.data() || {}) } });
 }
@@ -72,7 +71,7 @@ export async function POST(req: NextRequest) {
 
   if (!Object.keys(patch).length) return errorJson("Nothing to save");
 
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
   await db.collection("settings").doc("store").set(patch, { merge: true });
   return json({ ok: true, settings: patch });
 }

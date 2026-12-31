@@ -46,7 +46,7 @@ export const DICT: Record<string, { en: string; am: string }> = {
     en: "Payments are made by bank transfer through our payment link and verified by a human — usually within a few hours. No cards, no middlemen.",
     am: "ክፍያ በባንክ ዝውውር በኩል ይፈጸማል እና በሰው ይረጋገጣል — አብዛኛውን ጊዜ በጥቂት ሰዓታት ውስጥ። ካርድ የለም፣ ደላላ የለም።",
   },
-  "footer.rights": { en: "JO Studio — Cut & sewn with intent", am: "JO ስቱዲዮ — በትኩረት ተቆርጦና ተሰፍቶ" },
+  "footer.rights": { en: "AUREM Studio — Cut & sewn with intent", am: "AUREM ስቱዲዮ — በትኩረት ተቆርጦና ተሰፍቶ" },
 
   // ---------- home ----------
   "home.heroA": { en: "Cloth,", am: "ጨርቅ፣" },
@@ -63,13 +63,13 @@ export const DICT: Record<string, { en: string; am: string }> = {
   },
   "home.manifestoAccent": { en: "because it does.", am: "ምክንያቱም ይገባዋል።" },
   "home.manifestoBody": {
-    en: "JO is not a brand with a factory. It's a cloth maker with a waiting list. Every garment is numbered, signed inside the hem, and built to outlive the trend that bought it.",
-    am: "JO ፋብሪካ ያለው ብራንድ አይደለም። ተራ የሚጠብቁ ደንበኞች ያሉት የጨርቅ ሰሪ ነው። እያንዳንዱ ልብስ ቁጥር ተሰጥቶታል፣ ከጫፉ ስር ፊርማ አለው፣ እና የገዛውን ፋሽን አልፎ እንዲኖር ተሰርቷል።",
+    en: "AUREM is not a brand with a factory. It's a cloth maker with a waiting list. Every garment is numbered, signed inside the hem, and built to outlive the trend that bought it.",
+    am: "AUREM ፋብሪካ ያለው ብራንድ አይደለም። ተራ የሚጠብቁ ደንበኞች ያሉት የጨርቅ ሰሪ ነው። እያንዳንዱ ልብስ ቁጥር ተሰጥቶታል፣ ከጫፉ ስር ፊርማ አለው፣ እና የገዛውን ፋሽን አልፎ እንዲኖር ተሰርቷል።",
   },
   "home.latest": { en: "Latest drop", am: "አዲስ የወጣ" },
   "home.viewAll": { en: "View all →", am: "ሁሉንም ይመልከቱ →" },
   "home.album": { en: "The album — straight from the bench", am: "አልበሙ — ከወርክሾፑ በቀጥታ" },
-  "home.process": { en: "How a JO happens", am: "አንድ JO እንዴት ይሰራል" },
+  "home.process": { en: "How an AUREM happens", am: "አንድ AUREM እንዴት ይሰራል" },
   "home.step1": { en: "Sourced", am: "የተገኘ" },
   "home.step1Body": {
     en: "Deadstock and small-lot fabric, bought once. When it's gone, it's gone — most pieces never repeat.",
@@ -105,8 +105,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "shop.retry": { en: "Try again", am: "እንደገና ይሞክሩ" },
   "shop.emptyTitle": { en: "Nothing here yet", am: "እስካሁን ምንም የለም" },
   "shop.emptyBody": {
-    en: "Jo hasn't hung anything in this corner. Check the full rack.",
-    am: "Jo በዚህ ጥግ ምንም አልሰቀለም። ሙሉውን መደርደሪያ ይመልከቱ።",
+    en: "Aurem hasn't hung anything in this corner. Check the full rack.",
+    am: "Aurem በዚህ ጥግ ምንም አልሰቀለም። ሙሉውን መደርደሪያ ይመልከቱ።",
   },
 
   // ---------- product card ----------
@@ -130,8 +130,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "product.save": { en: "Save", am: "አስቀምጥ" },
   "product.saved": { en: "Saved", am: "ተቀምጧል" },
   "product.payNote": {
-    en: "Paid by bank transfer through Jo's payment link. Every payment is checked by a human before your piece ships — usually within hours.",
-    am: "ክፍያ በባንክ ዝውውር በJo የክፍያ ሊንክ ይፈጸማል። ዕቃዎ ከመላኩ በፊት እያንዳንዱ ክፍያ በሰው ይረጋገጣል — አብዛኛውን ጊዜ በጥቂት ሰዓታት ውስጥ።",
+    en: "Paid by bank transfer through Aurem's payment link. Every payment is checked by a human before your piece ships — usually within hours.",
+    am: "ክፍያ በባንክ ዝውውር በAurem የክፍያ ሊንክ ይፈጸማል። ዕቃዎ ከመላኩ በፊት እያንዳንዱ ክፍያ በሰው ይረጋገጣል — አብዛኛውን ጊዜ በጥቂት ሰዓታት ውስጥ።",
   },
   "product.fabric": { en: "Fabric", am: "ጨርቅ" },
   "product.care": { en: "Care", am: "እንክብካቤ" },
@@ -158,8 +158,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "cart.freeShipLeft": { en: "Add {amount} more for free shipping.", am: "ለነጻ ማድረስ {amount} ይቀራል።" },
   "cart.checkout": { en: "Checkout — bank transfer", am: "ወደ ክፍያ — በባንክ ዝውውር" },
   "cart.note": {
-    en: "You'll pay via Jo's payment link and upload your bank receipt. Your order ships once a human verifies it.",
-    am: "በJo የክፍያ ሊንክ ይከፍላሉ እና የባንክ ደረሰኝዎን ይስቀላሉ። ሰው ካረጋገጠ በኋላ ትዕዛዝዎ ይላካል።",
+    en: "You'll pay via Aurem's payment link and upload your bank receipt. Your order ships once a human verifies it.",
+    am: "በAurem የክፍያ ሊንክ ይከፍላሉ እና የባንክ ደረሰኝዎን ይስቀላሉ። ሰው ካረጋገጠ በኋላ ትዕዛዝዎ ይላካል።",
   },
   "cart.keepBrowsing": { en: "← Keep browsing", am: "← ግዢውን ይቀጥሉ" },
 
@@ -186,8 +186,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
   },
   "co.payTitle": { en: "Pay it", am: "ይክፈሉት" },
   "co.payBody": {
-    en: "Order reserved. Pick how you're paying, send the exact amount, then upload your receipt so Jo can verify it.",
-    am: "ትዕዛዙ ተይዟል። የክፍያ መንገድ ይምረጡ፣ ትክክለኛውን መጠን ይላኩ፣ ከዚያ ደረሰኝዎን ይስቀሉ ስለዚህ Jo ማረጋገጥ ይችላል።",
+    en: "Order reserved. Pick how you're paying, send the exact amount, then upload your receipt so Aurem can verify it.",
+    am: "ትዕዛዙ ተይዟል። የክፍያ መንገድ ይምረጡ፣ ትክክለኛውን መጠን ይላኩ፣ ከዚያ ደረሰኝዎን ይስቀሉ ስለዚህ Aurem ማረጋገጥ ይችላል።",
   },
   "co.shippingTo": { en: "Shipping to", am: "የሚላከው ለ" },
   "co.paymentMethod": { en: "Payment method", am: "የክፍያ ዘዴ" },
@@ -202,8 +202,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "co.openLink": { en: "Open {name} ↗", am: "{name} ይክፈቱ ↗" },
   "co.paymentReference": { en: "Payment reference", am: "የክፍያ ማጣቀሻ" },
   "co.noMethodNote": {
-    en: "Payment details are being set up — you can still place the order and pay later from your account page, or reach Jo directly.",
-    am: "የክፍያ ዝርዝሮች በመዘጋጀት ላይ ናቸው — አሁንም ትዕዛዙን ማስቀመጥና በኋላ ከአካውንትዎ ገጽ መክፈል ይችላሉ፣ ወይም በቀጥታ ወደ Jo መምጣት ይችላሉ።",
+    en: "Payment details are being set up — you can still place the order and pay later from your account page, or reach Aurem directly.",
+    am: "የክፍያ ዝርዝሮች በመዘጋጀት ላይ ናቸው — አሁንም ትዕዛዙን ማስቀመጥና በኋላ ከአካውንትዎ ገጽ መክፈል ይችላሉ፣ ወይም በቀጥታ ወደ Aurem መምጣት ይችላሉ።",
   },
   "co.uploadReceipt": { en: "Upload your receipt", am: "ደረሰኝዎን ይስቀሉ" },
   "co.chooseFile": {
@@ -215,10 +215,10 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "co.uploadFinish": { en: "Upload receipt & finish →", am: "ደረሰኝ ይስቀሉ እና ያጠናቅቁ →" },
   "co.uploading": { en: "Uploading your receipt…", am: "ደረሰኝዎ በመስቀል ላይ…" },
   "co.doneBody": {
-    en: "Order received. Jo matches your transfer in the account, usually within a few hours, and you'll see the status move live.",
-    am: "ትዕዛዝ ተቀብለናል። Jo ዝውውርዎን ከሂሳቡ ጋር ያመሳስላል፣ አብዛኛውን ጊዜ በጥቂት ሰዓታት ውስጥ፣ እና ሁኔታው በቀጥታ ሲቀየር ያያሉ።",
+    en: "Order received. Aurem matches your transfer in the account, usually within a few hours, and you'll see the status move live.",
+    am: "ትዕዛዝ ተቀብለናል። Aurem ዝውውርዎን ከሂሳቡ ጋር ያመሳስላል፣ አብዛኛውን ጊዜ በጥቂት ሰዓታት ውስጥ፣ እና ሁኔታው በቀጥታ ሲቀየር ያያሉ።",
   },
-  "co.matching": { en: "What Jo is matching", am: "Jo የሚያመሳስለው" },
+  "co.matching": { en: "What Aurem is matching", am: "Aurem የሚያመሳስለው" },
   "co.receipt": { en: "Receipt", am: "ደረሰኝ" },
   "co.imageAttached": { en: "Image attached ✓", am: "ምስል ተያይዟል ✓" },
   "co.referenceLabel": { en: "Reference", am: "ማጣቀሻ" },
@@ -380,7 +380,7 @@ export const DICT: Record<string, { en: string; am: string }> = {
     am: "መጀመሪያ የደረሰኝዎን ስክሪንሾት ወይም ፎቶ ይምረጡ።",
   },
   "toast.receiptSavedOpen": { en: "Receipt saved — open the order to finish", am: "ደረሰኝ ተቀምጧል — ለማጠናቀቅ ትዕዛዙን ይክፈቱ" },
-  "toast.receiptSubmittedJo": { en: "Receipt submitted — Jo will check it", am: "ደረሰኝ ገብቷል — Jo ያረጋግጣል" },
+  "toast.receiptSubmittedJo": { en: "Receipt submitted — Aurem will check it", am: "ደረሰኝ ገብቷል — Aurem ያረጋግጣል" },
   "toast.uploadFailed": { en: "Upload failed", am: "መስቀል አልተሳካም" },
   "toast.submitFailed": { en: "Submit failed", am: "ማስገባት አልተሳካም" },
   "toast.receiptUploaded": { en: "Receipt uploaded", am: "ደረሰኝ ተስቀሏል" },
@@ -415,12 +415,12 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "track.notFound": { en: "Could not find that order", am: "ያ ትዕዛዝ አልተገኘም" },
   "track.placed": { en: "Placed {placed} · updated {updated}", am: "የተቀመጠ {placed} · የተሻሻለ {updated}" },
   "track.rejected": {
-    en: "Jo couldn't verify the payment. Send us the receipt again from your account page.",
-    am: "Jo ክፍያውን ማረጋገጥ አልቻለም። ከአካውንት ገጽዎ ደረሰኙን እንደገና ይላኩ።",
+    en: "Aurem couldn't verify the payment. Send us the receipt again from your account page.",
+    am: "Aurem ክፍያውን ማረጋገጥ አልቻለም። ከአካውንት ገጽዎ ደረሰኙን እንደገና ይላኩ።",
   },
   "track.rejectedWhy": {
-    en: "Jo couldn't verify the payment: {reason}. Send us the receipt again from your account page.",
-    am: "Jo ክፍያውን ማረጋገጥ አልቻለም፦ {reason}። ከአካውንት ገጽዎ ደረሰኙን እንደገና ይላኩ።",
+    en: "Aurem couldn't verify the payment: {reason}. Send us the receipt again from your account page.",
+    am: "Aurem ክፍያውን ማረጋገጥ አልቻለም፦ {reason}። ከአካውንት ገጽዎ ደረሰኙን እንደገና ይላኩ።",
   },
   "track.cancelled": { en: "This order was cancelled.", am: "ይህ ትዕዛዝ ተሰርዟል።" },
   "track.tracking": { en: "Tracking —", am: "ክትትል —" },
@@ -433,16 +433,16 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "order.kicker": { en: "Order", am: "ትዕዛዝ" },
   "order.placed": { en: "Placed {placed} · {amount}", am: "የተቀመጠ {placed} · {amount}" },
   "order.referenceCode": { en: "Reference code", am: "የማጣቀሻ ኮድ" },
-  "order.referenceHint": { en: "Quote this when you talk to Jo about the order.", am: "ስለ ትዕዛዙ ለJo ሲናገሩ ይህን ይጥቀሱ።" },
+  "order.referenceHint": { en: "Quote this when you talk to Aurem about the order.", am: "ስለ ትዕዛዙ ለAurem ሲናገሩ ይህን ይጥቀሱ።" },
   "order.notFound": { en: "Order not found", am: "ትዕዛዙ አልተገኘም" },
   "order.yourOrders": { en: "← Your orders", am: "← ትዕዛዞችዎ" },
   "order.rejected": {
-    en: "Jo couldn't verify the payment. Upload a clearer receipt below or reach out and we'll sort it.",
-    am: "Jo ክፍያውን ማረጋገጥ አልቻለም። ከታች የበለጠ ግልጽ ደረሰኝ ይስቀሉ፣ ወይም ያግኙን እና እናስተካክለዋለን።",
+    en: "Aurem couldn't verify the payment. Upload a clearer receipt below or reach out and we'll sort it.",
+    am: "Aurem ክፍያውን ማረጋገጥ አልቻለም። ከታች የበለጠ ግልጽ ደረሰኝ ይስቀሉ፣ ወይም ያግኙን እና እናስተካክለዋለን።",
   },
   "order.rejectedWhy": {
-    en: "Jo couldn't verify the payment: {reason}. Upload a clearer receipt below or reach out and we'll sort it.",
-    am: "Jo ክፍያውን ማረጋገጥ አልቻለም፦ {reason}። ከታች የበለጠ ግልጽ ደረሰኝ ይስቀሉ፣ ወይም ያግኙን እና እናስተካክለዋለን።",
+    en: "Aurem couldn't verify the payment: {reason}. Upload a clearer receipt below or reach out and we'll sort it.",
+    am: "Aurem ክፍያውን ማረጋገጥ አልቻለም፦ {reason}። ከታች የበለጠ ግልጽ ደረሰኝ ይስቀሉ፣ ወይም ያግኙን እና እናስተካክለዋለን።",
   },
   "order.cancelled": { en: "This order was cancelled.", am: "ይህ ትዕዛዝ ተሰርዟል።" },
   "order.pieces": { en: "Pieces", am: "ዕቃዎች" },
@@ -459,8 +459,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "order.submitVerify": { en: "Submit receipt for verification", am: "ደረሰኝ ለማረጋገጫ አስገባ" },
   "order.uploadThenSubmit": { en: "Upload the image, then submit", am: "ምስሉን ይስቀሉ፣ ከዚያ ያስገቡ" },
   "order.receiptHint": {
-    en: "The receipt photo is what Jo checks — the reference number is optional.",
-    am: "Jo የሚያረጋግጠው የደረሰኝ ፎቶ ነው — የማጣቀሻ ቁጥሩ አማራጭ ነው።",
+    en: "The receipt photo is what Aurem checks — the reference number is optional.",
+    am: "Aurem የሚያረጋግጠው የደረሰኝ ፎቶ ነው — የማጣቀሻ ቁጥሩ አማራጭ ነው።",
   },
   "order.shippingTo": { en: "Shipping to", am: "የሚላከው ለ" },
   "order.tracking": { en: "Tracking", am: "ክትትል" },
@@ -470,13 +470,13 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "look.kicker": { en: "The album", am: "አልበሙ" },
   "look.title": { en: "Lookbook", am: "ሉክቡክ" },
   "look.intro": {
-    en: "Frames from the bench, the cutting table and the street. Jo adds to the album as the work happens — nothing staged, nothing retouched.",
-    am: "ከወርክቤንቹ፣ ከመቁረጫ ጠረጴዛውና ከመንገድ የተወሱ ፎቶዎች። Jo ስራው እየተሰራ ሲሄድ ወደ አልበሙ ይጨምራል — የተደራጀ የለም፣ የተስተካከለ የለም።",
+    en: "Frames from the bench, the cutting table and the street. Aurem adds to the album as the work happens — nothing staged, nothing retouched.",
+    am: "ከወርክቤንቹ፣ ከመቁረጫ ጠረጴዛውና ከመንገድ የተወሱ ፎቶዎች። Aurem ስራው እየተሰራ ሲሄድ ወደ አልበሙ ይጨምራል — የተደራጀ የለም፣ የተስተካከለ የለም።",
   },
   "look.emptyTitle": { en: "The album is empty", am: "አልበሙ ባዶ ነው" },
   "look.emptyBody": {
-    en: "Jo hasn't added any frames yet. Check back after the next drop.",
-    am: "Jo እስካሁን ፎቶ አልጨመረም። ከሚቀጥለው የወጣ ዕቃ በኋላ ይመልከቱ።",
+    en: "Aurem hasn't added any frames yet. Check back after the next drop.",
+    am: "Aurem እስካሁን ፎቶ አልጨመረም። ከሚቀጥለው የወጣ ዕቃ በኋላ ይመልከቱ።",
   },
   "look.frame": { en: "Lookbook frame", am: "የሉክቡክ ፎቶ" },
   "look.untitled": { en: "Untitled frame", am: "ርዕስ የሌለው ፎቶ" },
@@ -489,15 +489,15 @@ export const DICT: Record<string, { en: string; am: string }> = {
   "wish.browse": { en: "Browse the rack →", am: "መደርደሪያውን ያስሱ →" },
 
   // ---------- about ----------
-  "about.titleA": { en: "Jo makes", am: "Jo ልብስ" },
+  "about.titleA": { en: "Aurem makes", am: "Aurem ልብስ" },
   "about.titleB": { en: "clothes", am: "ይሰራል" },
   "about.p1": {
-    en: "JO started with one machine, one pattern-cutter and a stubborn belief: that the clothes people keep are the ones someone actually made. No seasonal calendar. No factory floor. Just small runs of fabric, found once, cut properly.",
-    am: "JO የጀመረው በአንድ ማሽን፣ በአንድ የስርዓተ ቅርጽ ቆራጭና በአንድ ጽኑ እምነት ነው፦ ሰዎች የሚያስቀምጡት ልብስ በእውነት በአንድ ሰው የተሰራ ነው። ወቅታዊ የቀን መቁጠሪያ የለም። የፋብሪካ አዳራሽ የለም። በትንሽ መጠን የተገኘ ጨርቅ፣ አንድ ጊዜ ብቻ፣ በትክክል ተቆርጦ።",
+    en: "AUREM started with one machine, one pattern-cutter and a stubborn belief: that the clothes people keep are the ones someone actually made. No seasonal calendar. No factory floor. Just small runs of fabric, found once, cut properly.",
+    am: "AUREM የጀመረው በአንድ ማሽን፣ በአንድ የስርዓተ ቅርጽ ቆራጭና በአንድ ጽኑ እምነት ነው፦ ሰዎች የሚያስቀምጡት ልብስ በእውነት በአንድ ሰው የተሰራ ነው። ወቅታዊ የቀን መቁጠሪያ የለም። የፋብሪካ አዳራሽ የለም። በትንሽ መጠን የተገኘ ጨርቅ፣ አንድ ጊዜ ብቻ፣ በትክክል ተቆርጦ።",
   },
   "about.p2": {
-    en: "Every piece that leaves the studio is numbered and signed inside the hem. If you ever want to know exactly who made your jacket — you already do. It's Jo.",
-    am: "ከስቱዲዮው የሚወጣ እያንዳንዱ ዕቃ ከጫፉ ስር ቁጥርና ፊርማ አለው። ጃኬትዎን በትክክል ማን እንደሰራው ማወቅ ከፈለጉ — አውቀዋል። Jo ነው።",
+    en: "Every piece that leaves the studio is numbered and signed inside the hem. If you ever want to know exactly who made your jacket — you already do. It's Aurem.",
+    am: "ከስቱዲዮው የሚወጣ እያንዳንዱ ዕቃ ከጫፉ ስር ቁጥርና ፊርማ አለው። ጃኬትዎን በትክክል ማን እንደሰራው ማወቅ ከፈለጉ — አውቀዋል። Aurem ነው።",
   },
   "about.quote": {
     en: "I'd rather make 40 good garments than 4,000 forgettable ones.",
@@ -518,8 +518,8 @@ export const DICT: Record<string, { en: string; am: string }> = {
     am: "በተቻለ መጠን በእንፋሎት ያስተካክሉ። ማብሰል ካስፈለገ ጨርቅ አድርገው ያብሱ።",
   },
   "about.care4": {
-    en: "Denim and canvas: repair, don't replace. Send it back — we patch JO pieces free for life.",
-    am: "ጂንስና ካንቫስ፦ ይጠግኑ፣ አይተኩ። መልሰው ይላኩ — የJO ዕቃዎችን ለዘላለም በነጻ እናበጅላቸዋለን።",
+    en: "Denim and canvas: repair, don't replace. Send it back — we patch AUREM pieces free for life.",
+    am: "ጂንስና ካንቫስ፦ ይጠግኑ፣ አይተኩ። መልሰው ይላኩ — የAUREM ዕቃዎችን ለዘላለም በነጻ እናበጅላቸዋለን።",
   },
   "about.shipping": { en: "Shipping & returns", am: "ማድረስና ተመላሽ" },
   "about.ship1": { en: "Worldwide shipping is free. Always. It's built into the price.", am: "በዓለም አቀፍ ማድረስ ነጻ ነው። ሁልጊዜ። በዋጋው ውስጥ ተካቷል።" },

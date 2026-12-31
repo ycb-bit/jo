@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { storefrontHref, useAdminBase } from "@/lib/admin-path";
+import { Logo, LogoMark } from "@/components/logo";
 
 /** Back-office sign in. Simple username + password set in the host env. */
 export default function AdminLoginPage() {
@@ -50,8 +51,11 @@ export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-5 py-16 text-bone">
       <div className="w-full max-w-sm">
-        <p className="text-[10px] uppercase tracking-[0.24em] opacity-50">JO Studio · Back office</p>
-        <h1 className="font-display mt-3 text-4xl uppercase">Sign in</h1>
+        <p className="text-[34px] text-bone">
+          <Logo markClassName="h-[1.3em]" />
+        </p>
+        <p className="mt-3 text-[10px] uppercase tracking-[0.24em] opacity-50">Back office</p>
+        <h1 className="font-display mt-2 text-4xl uppercase">Sign in</h1>
 
         <form onSubmit={submit} className="mt-8 space-y-5">
           <div>
@@ -94,7 +98,16 @@ export default function AdminLoginPage() {
             disabled={busy}
             className="w-full bg-bone py-3.5 text-[11px] uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ember hover:text-bone disabled:opacity-50"
           >
-            {busy ? "Signing in…" : "Sign in"}
+            {busy ? (
+              <span className="inline-flex items-center justify-center gap-2">
+                <span className="logo-spin inline-block h-3.5 w-3.5">
+                  <LogoMark className="h-full w-full" />
+                </span>
+                Signing in…
+              </span>
+            ) : (
+              "Sign in"
+            )}
           </button>
         </form>
 

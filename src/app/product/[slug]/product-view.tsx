@@ -16,6 +16,7 @@ import type { Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 import { BackButton } from "@/components/back-button";
+import { LogoLoader } from "@/components/logo-loader";
 
 export default function ProductView({ slug }: { slug: string }) {
   const [product, setProduct] = useState<Product | null | undefined>(undefined);
@@ -54,13 +55,8 @@ export default function ProductView({ slug }: { slug: string }) {
 
   if (product === undefined) {
     return (
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 md:grid-cols-2 md:px-10">
-        <div className="skeleton aspect-[4/5]" />
-        <div className="space-y-5 py-6">
-          <div className="skeleton h-12 w-3/4" />
-          <div className="skeleton h-6 w-32" />
-          <div className="skeleton h-40 w-full" />
-        </div>
+      <div className="mx-auto flex min-h-[60vh] max-w-[1440px] items-center justify-center px-5">
+        <LogoLoader />
       </div>
     );
   }

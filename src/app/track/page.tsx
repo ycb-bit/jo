@@ -66,7 +66,7 @@ export default function TrackOrderPage() {
       <h1 className="font-display mt-2 text-5xl uppercase md:text-6xl">{t("track.title")}</h1>
       <p className="mt-3 max-w-lg text-[14px] leading-relaxed opacity-70">
         {t("track.introA")}{" "}
-        <strong>JO-29P753MB</strong>. {t("track.introB")}
+        <strong>AUR-29P753MB</strong>. {t("track.introB")}
       </p>
 
       <form onSubmit={search} className="mt-10 grid gap-5 border border-ink p-6 sm:grid-cols-2 md:p-8">
@@ -74,7 +74,7 @@ export default function TrackOrderPage() {
           <span className="text-[11px] uppercase tracking-[0.2em] opacity-60">{t("track.reference")}</span>
           <input
             className="input mt-2 uppercase"
-            placeholder="JO-29P753MB"
+            placeholder="AUR-29P753MB"
             value={ref}
             onChange={(e) => setRef(e.target.value)}
             autoComplete="off"

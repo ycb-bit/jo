@@ -31,7 +31,7 @@ export function formatMoney(n: number, currency = CURRENCY) {
 export function makeOrderRef() {
   const t = Date.now().toString(36).toUpperCase().slice(-5);
   const r = Math.random().toString(36).toUpperCase().slice(2, 5);
-  return `JO-${t}${r}`;
+  return `AUR-${t}${r}`;
 }
 
 export function variantKey(color: string, size: string) {

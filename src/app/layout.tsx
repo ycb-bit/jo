@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Noto_Sans_Ethiopic } from "next/font/google";
+import { Archivo, Caveat, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { Nav } from "@/components/nav";
@@ -11,6 +11,8 @@ import { AuthProvider } from "@/lib/auth-context";
 import { LanguageProvider } from "@/lib/i18n";
 
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
+// Handwritten face for the AUREM wordmark.
+const hand = Caveat({ subsets: ["latin"], variable: "--font-hand" });
 // Amharic needs Ethiopic glyphs — Archivo only carries latin.
 const ethiopic = Noto_Sans_Ethiopic({
   subsets: ["ethiopic"],
@@ -20,18 +22,18 @@ const ethiopic = Noto_Sans_Ethiopic({
 
 /**
  * Canonical site origin. Set NEXT_PUBLIC_SITE_URL in the environment
- * (Settings → Environment) to the live domain, e.g. https://jostudio.com
+ * (Settings → Environment) to the live domain, e.g. https://aurem.studio
  */
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://jostudio.example").replace(/\/$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "JO — Cloth, made to be worn out",
-    template: "%s · JO",
+    default: "AUREM — Cloth, made to be worn out",
+    template: "%s · AUREM",
   },
   description:
-    "JO is an independent cloth maker. Small-batch garments cut, sewn and finished by hand. Bank transfer checkout, verified by humans.",
+    "AUREM is an independent cloth maker. Small-batch garments cut, sewn and finished by hand. Bank transfer checkout, verified by humans.",
   keywords: [
     "handmade clothing",
     "small batch garments",
@@ -40,12 +42,12 @@ export const metadata: Metadata = {
     "independent clothing maker",
     "Ethiopia",
   ],
-  authors: [{ name: "JO Studio" }],
-  creator: "JO Studio",
+  authors: [{ name: "AUREM" }],
+  creator: "AUREM",
   openGraph: {
     type: "website",
-    siteName: "JO",
-    title: "JO — Cloth, made to be worn out",
+    siteName: "AUREM",
+    title: "AUREM — Cloth, made to be worn out",
     description:
       "Small-batch garments cut, sewn and finished by hand. Bank transfer checkout, verified by humans.",
     url: SITE_URL,
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JO — Cloth, made to be worn out",
+    title: "AUREM — Cloth, made to be worn out",
     description:
       "Small-batch garments cut, sewn and finished by hand. Bank transfer checkout, verified by humans.",
   },
@@ -74,7 +76,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${ethiopic.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${ethiopic.variable} ${hand.variable}`} suppressHydrationWarning>
       <body className="grain min-h-screen antialiased" suppressHydrationWarning>
         <LanguageProvider>
           <AuthProvider>

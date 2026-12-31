@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -11,8 +10,7 @@ export async function POST(req: NextRequest) {
   if (!user?.admin) return errorJson("Forbidden", 403);
 
   const { action, id, imagePath, title } = await req.json().catch(() => ({}));
-  const app = await getAdminApp();
-  const dbo = getFirestore(app);
+  const dbo = getFirestore();
 
   if (action === "create") {
     // Primary pipeline: compressed data URI straight into Firestore.

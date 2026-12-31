@@ -1,6 +1,6 @@
 # JO — Cloth, made to be worn out
 
-A full ecommerce store for Jo the cloth maker. Next.js 15 + Firebase, with a WebGL
+A full ecommerce store for Aurem the cloth maker. Next.js 15 + Firebase, with a WebGL
 cloth hero, full customer accounts, and a **bank-transfer checkout with human
 receipt verification** (the "SiteZero" flow) — plus an admin studio where Jo runs
 everything.

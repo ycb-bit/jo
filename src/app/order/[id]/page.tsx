@@ -14,6 +14,7 @@ import { formatMoney, timeAgo } from "@/lib/utils";
 import { ORDER_STATUS_FLOW, type Order, type OrderStatus } from "@/lib/types";
 import { OrderRef } from "@/components/order-ref";
 import { BackButton } from "@/components/back-button";
+import { LogoLoader } from "@/components/logo-loader";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 
@@ -34,7 +35,11 @@ export default function OrderPage() {
   }, [id]);
 
   if (order === undefined) {
-    return <div className="mx-auto max-w-[1440px] px-5 py-24"><div className="skeleton h-80 w-full" /></div>;
+    return (
+      <div className="mx-auto flex min-h-[60vh] max-w-[1440px] items-center justify-center px-5">
+        <LogoLoader />
+      </div>
+    );
   }
   if (order === null) {
     return (

@@ -1,6 +1,5 @@
 import { NextRequest } from "next/server";
-import { getFirestore } from "firebase-admin/firestore";
-import { getAdminApp } from "@/lib/firebase-admin";
+import { getFirestore } from "@/lib/firestore-rest";
 import { json, errorJson } from "@/lib/api-utils";
 
 export const runtime = "nodejs";
@@ -23,7 +22,7 @@ export async function POST(req: NextRequest) {
     return errorJson("Enter your reference code and the email you ordered with");
   }
 
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
   const snap = await db
     .collection("orders")
     .where("ref", "==", ref)

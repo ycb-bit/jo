@@ -42,7 +42,7 @@ const products: SeedSource[] = [
   },
   {
     slug: "nightshift-chore-coat", name: "Nightshift Chore Coat",
-    description: "Jo's signature chore coat. Unlined, hammered cotton twill that softens into your shape within a week. Hidden interior pocket sized for a phone and a excuse to leave the house.",
+    description: "Aurem's signature chore coat. Unlined, hammered cotton twill that softens into your shape within a week. Hidden interior pocket sized for a phone and a excuse to leave the house.",
     fabric: "14oz cotton twill, garment-washed", care: "Cold wash. Hang dry. It only gets better.",
     price: 210, category: "outerwear", colors: ["Ink", "Moss"], sizes: S,
     stock: { "Ink|S": 1, "Ink|M": 2, "Ink|L": 2, "Ink|XL": 1, "Moss|M": 1, "Moss|L": 2 },
@@ -56,7 +56,7 @@ const products: SeedSource[] = [
   },
   {
     slug: "fisherman-mock-neck", name: "Fisherman Mock Neck",
-    description: "Chunky 5-gauge mock neck with a saddle shoulder that actually sits where your shoulder is. Named after the sweaters Jo's grandfather refused to take off.",
+    description: "Chunky 5-gauge mock neck with a saddle shoulder that actually sits where your shoulder is. Named after the sweaters Aurem's grandfather refused to take off.",
     fabric: "5-gauge lambswool blend", care: "Hand wash cold. Dry flat. Store folded, never hung.",
     price: 165, category: "knitwear", colors: ["Oat", "Ink"], sizes: S,
     stock: { "Oat|S": 2, "Oat|M": 3, "Oat|L": 2, "Ink|M": 2, "Ink|XL": 1 },
@@ -119,7 +119,7 @@ const products: SeedSource[] = [
   },
   {
     slug: "apron-maker-cut", name: "Maker's Apron",
-    description: "The apron Jo wears at the bench, sold because everyone kept asking. Cross-back straps, six pockets, waxed canvas that takes a beating and looks better for it.",
+    description: "The apron Aurem wears at the bench, sold because everyone kept asking. Cross-back straps, six pockets, waxed canvas that takes a beating and looks better for it.",
     fabric: "Waxed 14oz canvas, brass hardware", care: "Wipe clean. Re-wax yearly.",
     price: 88, category: "accessories", colors: ["Ink", "Clay"], sizes: ["One size"],
     stock: { "Ink|One size": 3, "Clay|One size": 3 },

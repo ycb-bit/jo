@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore, FieldValue } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -26,7 +25,7 @@ export async function POST(req: NextRequest) {
     return errorJson("Receipt too large after compression — try a smaller photo", 413);
   }
 
-  const db = getFirestore(await getAdminApp());
+  const db = getFirestore();
   const orderRef = db.collection("orders").doc(orderId);
   const orderDoc = await orderRef.get();
   if (!orderDoc.exists) return errorJson("Order not found", 404);

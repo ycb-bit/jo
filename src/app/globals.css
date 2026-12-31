@@ -142,6 +142,25 @@ body.admin-mode::after {
   transform: scale(1.06);
 }
 
+/* Handwritten brand wordmark */
+.font-hand {
+  font-family: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
+}
+
+/* Spinning logo loader */
+.logo-spin {
+  animation: logo-spin 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-spin { animation: none; }
+}
+
 /* Skeleton */
 .skeleton {
   background: linear-gradient(100deg, var(--color-bone-dim) 40%, #f2eee6 50%, var(--color-bone-dim) 60%);

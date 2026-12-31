@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore } from "@/lib/firestore-rest";
 
 export async function POST(req: NextRequest) {
   const user = await getAuthedUser(req);
@@ -15,8 +14,7 @@ export async function POST(req: NextRequest) {
     return errorJson("Shipping address incomplete");
   }
 
-  const admin = await getAdminApp();
-  const db = getFirestore(admin);
+  const db = getFirestore();
   const settingsSnap = await db.collection("settings").doc("store").get();
   const settings = settingsSnap.data() || {};
   const currency = settings.currency || "ETB";
@@ -54,8 +52,7 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const user = await getAuthedUser(req);
   if (!user) return errorJson("Unauthorized", 401);
-  const admin = await getAdminApp();
-  const db = getFirestore(admin);
+  const db = getFirestore();
   // Flat, auto-indexed shape: `where + orderBy` needs a composite index the
   // project doesn't have, so this exact call 500s today (the admin SDK is
   // subject to the same index rules). Sort + trim in JS instead.
@@ -74,5 +71,5 @@ export async function GET(req: NextRequest) {
 function makeOrderRef() {
   const t = Date.now().toString(36).toUpperCase().slice(-5);
   const r = Math.random().toString(36).toUpperCase().slice(2, 5);
-  return `JO-${t}${r}`;
+  return `AUR-${t}${r}`;
 }

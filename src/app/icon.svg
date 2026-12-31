@@ -1,0 +1,4 @@
+<svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" rx="200" fill="#000000"/>
+  <path d="M 286 400 C 284 340 316 280 382 260 C 438 244 476 306 502 400 C 528 496 560 660 586 724 C 596 748 608 748 614 720 C 640 600 678 398 734 310 C 770 250 822 270 828 350 C 834 404 826 460 800 494" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { BackButton } from "@/components/back-button";
 import { storefrontHref, useAdminBase } from "@/lib/admin-path";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
+import { LogoLoader } from "@/components/logo-loader";
 
 const NAV = [
   { path: "", label: "Overview", exact: true },
@@ -63,7 +65,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   if (!authed) {
-    return <div className="min-h-screen bg-black p-10"><div className="skeleton h-40 max-w-md" /></div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-black text-bone">
+        <LogoLoader label="Loading back office" />
+      </div>
+    );
   }
 
   const store = storefrontHref();
@@ -73,9 +79,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="mx-auto flex max-w-[1500px] flex-col md:flex-row">
         <aside className="shrink-0 border-b border-bone/10 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
           <div className="flex items-center justify-between p-6 md:block">
-            <Link href={store} className="font-display text-2xl font-black uppercase">
-              JO<span className="text-ember">.</span> <span className="text-[11px] tracking-[0.2em] opacity-50">Studio</span>
+            <Link href={store} aria-label="AUREM — back office" className="inline-block text-[28px] text-bone">
+              <Logo markClassName="h-[1.4em]" />
             </Link>
+            <p className="mt-2 hidden text-[10px] uppercase tracking-[0.24em] opacity-50 md:block">Back office</p>
           </div>
           <nav className="flex gap-1 overflow-x-auto px-4 pb-4 md:flex-col md:px-4">
             {NAV.map((n) => {

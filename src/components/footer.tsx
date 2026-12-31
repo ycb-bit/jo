@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Reveal } from "./reveal";
 import { useT } from "@/lib/i18n";
 import { isAdminArea } from "@/lib/admin-path";
+import { Logo } from "@/components/logo";
 
 export function Footer() {
   const pathname = usePathname();
@@ -23,7 +24,9 @@ export function Footer() {
         </Reveal>
         <div className="mt-14 grid gap-10 border-t border-bone/15 pt-10 text-sm md:grid-cols-4">
           <div className="opacity-70">
-            <p className="font-display text-xl uppercase">JO<span className="text-ember">.</span></p>
+            <p className="text-[22px] text-bone">
+              <Logo markClassName="h-[1.35em]" />
+            </p>
             <p className="mt-3 max-w-xs leading-relaxed">{t("footer.blurb")}</p>
           </div>
           <div>

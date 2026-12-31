@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore, FieldValue } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -29,8 +28,7 @@ export async function POST(req: NextRequest) {
   // the bank reference is optional extra evidence when the customer has it.
   const receiptRef = typeof rawRef === "string" && rawRef.trim() ? normalizeRef(rawRef) : "";
 
-  const admin = await getAdminApp();
-  const db = getFirestore(admin);
+  const db = getFirestore();
   const orderDoc = await db.collection("orders").doc(orderId).get();
   if (!orderDoc.exists) return errorJson("Order not found", 404);
   const order = orderDoc.data()!;

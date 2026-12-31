@@ -15,6 +15,7 @@ import {
 import { AddressCard } from "@/components/address-card";
 import { AddressFields } from "@/components/address-fields";
 import { BackButton } from "@/components/back-button";
+import { LogoLoader } from "@/components/logo-loader";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
@@ -64,7 +65,11 @@ export default function AccountPage() {
   }, [fbUser]);
 
   if (loading || !profile) {
-    return <div className="mx-auto max-w-[1440px] px-5 py-24"><div className="skeleton h-80 w-full" /></div>;
+    return (
+      <div className="mx-auto flex min-h-[60vh] max-w-[1440px] items-center justify-center px-5">
+        <LogoLoader />
+      </div>
+    );
   }
 
   // ---- Address book -------------------------------------------------------

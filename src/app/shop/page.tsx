@@ -6,6 +6,7 @@ import { watchProducts } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { BackButton } from "@/components/back-button";
+import { LogoLoader } from "@/components/logo-loader";
 import { db } from "@/lib/firebase";
 import { doc, onSnapshot } from "firebase/firestore";
 import { cn } from "@/lib/utils";
@@ -162,11 +163,7 @@ function ShopInner() {
           </button>
         </div>
       ) : products === null ? (
-        <div className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-4">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="skeleton aspect-[4/5]" />
-          ))}
-        </div>
+        <LogoLoader className="py-16" label={t("shop.loading")} />
       ) : visible.length === 0 ? (
         <div className="mt-20 border border-line p-16 text-center">
           <p className="font-display text-3xl uppercase">{t("shop.emptyTitle")}</p>
@@ -185,7 +182,7 @@ function ShopInner() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-[1440px] px-5 py-20"><div className="skeleton h-96 w-full" /></div>}>
+    <Suspense fallback={<div className="mx-auto max-w-[1440px] px-5 py-20"><LogoLoader /></div>}>
       <ShopInner />
     </Suspense>
   );

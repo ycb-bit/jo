@@ -1,5 +1,4 @@
-import { cert, getApps, initializeApp } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore } from "@/lib/firestore-rest";
 
 /**
  * Server-side catalog reads for SEO (metadata, sitemap, JSON-LD).
@@ -12,31 +11,12 @@ import { getFirestore } from "firebase-admin/firestore";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://jostudio.example").replace(/\/$/, "");
 
-let initFailed = false;
-
 function getDb() {
-  if (getApps().length === 0) {
-    if (initFailed) return null;
-    const clientEmail = process.env.FIREBASE_CLIENT_EMAIL || "";
-    const privateKey = (process.env.FIREBASE_PRIVATE_KEY || "").replace(/\\n/g, "\n");
-    if (!clientEmail || !privateKey) {
-      console.warn("[seo] missing Firebase admin credentials in server env");
-      initFailed = true;
-      return null;
-    }
-    try {
-      initializeApp({
-        credential: cert({
-          projectId: process.env.FIREBASE_PROJECT_ID || "jo-studio-2026",
-          clientEmail,
-          privateKey,
-        }),
-      });
-    } catch (e) {
-      console.warn("[seo] firebase-admin init failed:", (e as Error)?.message?.slice(0, 300));
-      initFailed = true;
-      return null;
-    }
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL || "";
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY || "";
+  if (!clientEmail || !privateKey) {
+    console.warn("[seo] missing Firebase server credentials in env");
+    return null;
   }
   return getFirestore();
 }

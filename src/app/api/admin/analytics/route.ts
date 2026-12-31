@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAuthedUser, json, errorJson } from "@/lib/api-utils";
-import { getAdminApp } from "@/lib/firebase-admin";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore } from "@/lib/firestore-rest";
 
 export const runtime = "nodejs";
 
@@ -55,8 +54,7 @@ export async function GET(req: NextRequest) {
   const rangeKey = req.nextUrl.searchParams.get("range") || "30d";
   const days = rangeKey in RANGE_DAYS ? RANGE_DAYS[rangeKey] : 30;
 
-  const admin = await getAdminApp();
-  const db = getFirestore(admin);
+  const db = getFirestore();
 
   const now = Date.now();
   const todayStart = startOfDay(now);

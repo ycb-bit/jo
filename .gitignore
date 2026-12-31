@@ -28,3 +28,9 @@ storage_debug.log
 
 # Freebuff workspace metadata
 .freebuff/
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
+
+.logs/
+shots/

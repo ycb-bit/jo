@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { formatMoney, timeAgo, cn } from "@/lib/utils";
 import { ORDER_STATUS_LABEL } from "@/lib/types";
 import { useAdminBase } from "@/lib/admin-path";
+import { LogoLoader } from "@/components/logo-loader";
 
 /**
  * Studio overview — every number comes from /api/admin/analytics, which
@@ -125,13 +126,8 @@ export default function AdminOverview() {
       )}
 
       {loading && !data && (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-32 border border-bone/15 p-6">
-              <div className="skeleton h-3 w-24 bg-bone/10" />
-              <div className="skeleton mt-4 h-8 w-32 bg-bone/10" />
-            </div>
-          ))}
+        <div className="mt-8 flex min-h-[40vh] items-center justify-center border border-bone/10">
+          <LogoLoader label="Loading overview" />
         </div>
       )}
 

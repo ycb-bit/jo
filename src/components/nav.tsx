@@ -10,6 +10,7 @@ import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 import { isAdminArea } from "@/lib/admin-path";
+import { Logo } from "@/components/logo";
 
 /** Categories live in the shop filter and the footer — not in the main menu. */
 const LINKS = [
@@ -64,8 +65,8 @@ export function Nav() {
             ))}
           </nav>
 
-          <Link href="/" className="font-display text-[26px] font-black uppercase leading-none tracking-tight">
-            JO<span className="text-ember">.</span>
+          <Link href="/" aria-label="AUREM — home" className="text-[24px] text-ink transition-opacity hover:opacity-70">
+            <Logo markClassName="h-[1.35em]" />
           </Link>
 
           <div className="flex items-center gap-4 text-[12px] uppercase tracking-[0.18em] sm:gap-5">

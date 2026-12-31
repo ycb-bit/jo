@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { CartThumb } from "@/components/cart-thumb";
 import { AddressCard } from "@/components/address-card";
 import { OrderRef } from "@/components/order-ref";
+import { LogoLoader } from "@/components/logo-loader";
 import { AddressFields } from "@/components/address-fields";
 import {
   EMPTY_ADDRESS, missingAddressFields, normalizeAddresses, withAddress,
@@ -244,7 +245,11 @@ export default function CheckoutPage() {
 
   // Receipt upload to server goes through Storage rules directly; the API confirms metadata.
   if (authLoading) {
-    return <div className="mx-auto max-w-[1440px] px-5 py-24"><div className="skeleton h-96 w-full" /></div>;
+    return (
+      <div className="mx-auto flex min-h-[60vh] max-w-[1440px] items-center justify-center px-5">
+        <LogoLoader />
+      </div>
+    );
   }
 
   if (cart.lines.length === 0 && !order) {
