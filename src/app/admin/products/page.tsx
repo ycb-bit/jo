@@ -356,7 +356,7 @@ export default function AdminProducts() {
                   e.stopPropagation(); // the row below opens the editor
                   void togglePublish(p);
                 }}
-                className={cn("u-link", p.published ? "text-ember" : "opacity-50")}
+                className={cn("u-link", p.published ? "text-emerald-400" : "opacity-50")}
               >
                 {p.published ? "Live" : "Draft — not in the shop"}
               </button>
